@@ -139,7 +139,6 @@ extern "C" {
 #include "SIGEL_SlaveGUI/SIG_SimulationWindow.h"
 #include "SIGEL_SlaveGUI/SIG_MovieSettingsDialog.h"
 #include "SIGEL_GP/SIG_GPMetaGPExperiment.h"
-#include "SIGEL_Tools/SIG_IO.h"
 #include "SIGEL_Tools/SIG_Logging.h"
 
 // sigel.cpp:95 owns this global; anything that pulls MT_Controller needs it.
@@ -424,21 +423,11 @@ static void keepExitCodeThroughPvmShutdown(int rc)
 // A modal exec() still runs an event loop, so this timer fires inside exactly
 // the case it exists for.
 
-// SIGEL's own diagnostics do NOT reach the terminal on their own.
-// SIG_IO::cerr and ::cout are QTextStreams over stderr/stdout (SIG_IO.cpp:27-29)
-// and the 2003 code ends its messages with "\n", never endl -- so the text sits
-// in the QTextStream's buffer until the stream is destroyed at normal exit.
-// MEASURED: a QTextStream on stderr written this way survives a clean return and
-// is lost entirely on a kill, while a plain fprintf on the same descriptor
-// survives both. Everything SIGEL prints about a failure -- `pvm_spawn() failed
-// for individual "..." on "..."' and the SIGSEGV handler's `Invalid storage access' -- goes through
-// those two streams.
-// So any exit that skips destructors discards exactly the diagnostics a stuck or
-// crashing scenario exists to capture.
+// stdout is block buffered when it goes to a pipe or file, so the dump sits in
+// its buffer until a normal exit; any exit that skips that would lose exactly
+// the output a stuck or crashing scenario exists to capture.
 static void flushSigelStreams()
 {
-    SIGEL_Tools::SIG_IO::cerr.flush();
-    SIGEL_Tools::SIG_IO::cout.flush();
     fflush(stdout);
     fflush(stderr);
 }
@@ -453,9 +442,9 @@ static void armWatchdog(int ms)
                "!! active modal: %s\n"
                "!! Aborting rather than hanging whatever is running this.\n",
                ms, m ? m->metaObject()->className() : "(none)");
-        // _exit() runs no destructors, so without this the QTextStream buffers
-        // go with the process -- and a watchdog fires precisely when SIGEL has
-        // something to say about why it is stuck.
+        // _exit() skips the stdio flush, so without this the buffered stdout
+        // goes with the process -- and a watchdog fires precisely when the dump
+        // has something to say about why it is stuck.
         flushSigelStreams();
         keepExitCodeThroughPvmShutdown(3);
         tearDownPvm();
@@ -4814,9 +4803,9 @@ static int guidriveMain(int argc, char **argv)
                 fflush(stdout);
             }
             lastGen = gen;
-            // SIGEL's own messages are buffered in a QTextStream; without this
-            // they appear only at a clean exit, out of order with everything
-            // above, and not at all if the run is killed or aborts.
+            // stdout is buffered; without this the dump appears only at a clean
+            // exit, out of order with SIGEL's messages on stderr, and not at all
+            // if the run is killed or aborts.
             if (crashProbe) flushSigelStreams();
         });
         sampler.start(2000);

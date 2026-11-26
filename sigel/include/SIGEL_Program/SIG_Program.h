@@ -42,7 +42,6 @@
 #include "SIGEL_Tools/SIG_Randomizer.h"
 namespace SIGEL_GP { class SIG_GPParameter; }
 #include "SIGEL_Robot/SIG_LanguageParameters.h"
-#include "SIGEL_Tools/SIG_IO.h"
 
 /**
  * This namespace represents all classes that are needed to evolve programs with

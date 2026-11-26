@@ -10,17 +10,16 @@ To build and run it, see [Getting started](sigel/GETTING_STARTED).
 
 ## Build options
 
-Two flags add code that a normal build leaves out:
+One flag adds code that a normal build leaves out:
 
-- `SIG_DEBUG`: extra diagnostic output on the console.
 - `SIG_INCLUDE_ZORC_SUPPORT`: the two fitness functions for the ZORC robot,
   Adaptive Walking and Remote ZORC. Remote ZORC needs the robot on a serial line.
 
-Pass them in `CPPFLAGS`. make does not notice a change of flags, so run
+Pass it in `CPPFLAGS`. make does not notice a change of flags, so run
 `make clean` first:
 
     make clean
-    make CPPFLAGS="-DSIG_DEBUG -DSIG_INCLUDE_ZORC_SUPPORT"
+    make CPPFLAGS="-DSIG_INCLUDE_ZORC_SUPPORT"
 
 ## Screenshots
 

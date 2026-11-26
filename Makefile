@@ -15,7 +15,7 @@
 #   make B=build-asan ...   the same with the address and undefined-behaviour
 #                           sanitizers, in build-asan/; only the checks use it
 #   make CPPFLAGS=... ...   SIGEL's own code with extra flags such as
-#                           -DSIG_DEBUG; see the README. Run `make clean' first,
+#                           -DSIG_INCLUDE_ZORC_SUPPORT; see the README. Run `make clean' first,
 #                           because make does not notice a change of flags.
 #
 # The vendored tree is not tracked: it comes from vendor/supportingLibs.tar.gz,

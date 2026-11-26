@@ -34,7 +34,6 @@
 #define SIG_LOG_DEBUG( name ) qCDebug( SIG_LOG_CATEGORY( name ) ).noquote().nospace()
 #define SIG_LOG_INFO( name ) qCInfo( SIG_LOG_CATEGORY( name ) ).noquote().nospace()
 #define SIG_LOG_WARNING( name ) qCWarning( SIG_LOG_CATEGORY( name ) ).noquote().nospace()
-#define SIG_LOG_CRITICAL( name ) qCCritical( SIG_LOG_CATEGORY( name ) ).noquote().nospace()
 
 namespace SIGEL_Tools
 {

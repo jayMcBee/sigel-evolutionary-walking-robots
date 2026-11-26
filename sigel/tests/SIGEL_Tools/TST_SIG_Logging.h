@@ -66,7 +66,7 @@ namespace SIGEL_Tools
 
     void debugIsOffAfterInitializeLogging();
 
-    void infoWarningAndCriticalAreOnAfterInitializeLogging();
+    void infoAndWarningAreOnAfterInitializeLogging();
 
     void disabledDebugDoesNotEvaluateItsArguments();
 

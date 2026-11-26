@@ -60,21 +60,18 @@ void SIGEL_Tools::TST_SIG_Logging::debugIsOffAfterInitializeLogging()
   QVERIFY( loggedMessages.empty() );
 }
 
-void SIGEL_Tools::TST_SIG_Logging::infoWarningAndCriticalAreOnAfterInitializeLogging()
+void SIGEL_Tools::TST_SIG_Logging::infoAndWarningAreOnAfterInitializeLogging()
 {
   SIG_Logging::initializeLogging();
 
   SIG_LOG_INFO( "SIGEL_Tools" ) << "info";
   SIG_LOG_WARNING( "SIGEL_Tools" ) << "warning";
-  SIG_LOG_CRITICAL( "SIGEL_Tools" ) << "critical";
 
-  QCOMPARE( loggedMessages.size(), size_t( 3 ) );
+  QCOMPARE( loggedMessages.size(), size_t( 2 ) );
   QCOMPARE( loggedMessages[0].type, QtInfoMsg );
   QCOMPARE( loggedMessages[0].message, QString( "info" ) );
   QCOMPARE( loggedMessages[1].type, QtWarningMsg );
   QCOMPARE( loggedMessages[1].message, QString( "warning" ) );
-  QCOMPARE( loggedMessages[2].type, QtCriticalMsg );
-  QCOMPARE( loggedMessages[2].message, QString( "critical" ) );
 }
 
 void SIGEL_Tools::TST_SIG_Logging::disabledDebugDoesNotEvaluateItsArguments()
@@ -132,13 +129,11 @@ void SIGEL_Tools::TST_SIG_Logging::everyLineIsDateLevelCategoryAndMessage()
   SIG_LOG_DEBUG( "SIGEL_Tools" ) << "debug message";
   SIG_LOG_INFO( "SIGEL_Tools" ) << "info message";
   SIG_LOG_WARNING( "SIGEL_GP" ) << "warning message";
-  SIG_LOG_CRITICAL( "SIGEL_Robot" ) << "critical message";
 
-  QCOMPARE( loggedMessages.size(), size_t( 4 ) );
+  QCOMPARE( loggedMessages.size(), size_t( 3 ) );
   QVERIFY2( QRegularExpression( "^" + date + " \\[debug\\] \\[SIGEL_Tools\\] debug message$" ).match( loggedMessages[0].formattedMessage ).hasMatch(), qPrintable( loggedMessages[0].formattedMessage ) );
   QVERIFY2( QRegularExpression( "^" + date + " \\[info\\] \\[SIGEL_Tools\\] info message$" ).match( loggedMessages[1].formattedMessage ).hasMatch(), qPrintable( loggedMessages[1].formattedMessage ) );
   QVERIFY2( QRegularExpression( "^" + date + " \\[warning\\] \\[SIGEL_GP\\] warning message$" ).match( loggedMessages[2].formattedMessage ).hasMatch(), qPrintable( loggedMessages[2].formattedMessage ) );
-  QVERIFY2( QRegularExpression( "^" + date + " \\[critical\\] \\[SIGEL_Robot\\] critical message$" ).match( loggedMessages[3].formattedMessage ).hasMatch(), qPrintable( loggedMessages[3].formattedMessage ) );
 }
 
 // setFilterRules replaces the rules of initializeLogging, so the rules state "*.debug=false" again.
