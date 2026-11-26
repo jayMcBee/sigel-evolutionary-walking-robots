@@ -31,6 +31,7 @@
 
 #include "SIGEL_MasterGUI/SIG_MainWindow.h"
 #include "SIGEL_MasterGUI/SIG_InfoBox.h"
+#include "SIGEL_MasterGUI/SIG_LoggedWarningsDialog.h"
 #include "SIGEL_Tools/SIG_Version.h"
 
 #include <cstdlib>
@@ -82,6 +83,9 @@ SIG_MainWindow::SIG_MainWindow( QWidget *parent, Qt::WindowFlags f ) : QMainWind
 			SLOT( slotCurrentExperimentChanged() ) );
 
 	statusBar()->showMessage( "Ready.", 5000 );
+
+	// A child of this window, which deletes it.
+	new SIG_LoggedWarningsDialog( this );
 }
 
 void SIG_MainWindow::createActions( const QString &sigelRoot )
