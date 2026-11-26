@@ -110,19 +110,7 @@ touched, because changing one changes behaviour against the reference binary.
   first. Still open there: `maxAge`, which the page shows and the file stores
   but nothing reads.
 
-- [ ] **29. Give SIGEL a real logging system.** `SIG_IO` output that does not
-  end in `Qt::endl` is lost when the process dies, the GUI shows none of it,
-  and debug output needs a `SIG_DEBUG` rebuild.
-  Add a class `SIG_Logging` in `SIGEL_Tools` on top of Qt's logging: one
-  `QLoggingCategory` per module, info and above by default, the message
-  pattern `[date and time] [level] [category] message`, and a GUI message handler that
-  shows warnings and criticals in the main window.
-  Add one-line macros `SIG_LOG_DEBUG`, `SIG_LOG_INFO`, `SIG_LOG_WARNING` and
-  `SIG_LOG_CRITICAL` that wrap `qCDebug` and its siblings.
-  Give every `SIG_IO::cerr` and `SIG_IO::cout` line its level (anything that
-  is not info or debug is a warning), then remove
-  `SIG_IO`. Replace the `SIG_DEBUG` blocks with `SIG_LOG_DEBUG`; some compute
-  values, not only output.
+- [ ] **29. Take the last dialogs out of the non-interface modules.**
   Review every dialog outside the interface modules, for example in
   `SIG_EnvironmentRenderer`, `MT_Controller`, `SIG_GPPopulation` and
   `SIG_GPRemoteZORCFitnessFunction`: it belongs in the interface or goes
